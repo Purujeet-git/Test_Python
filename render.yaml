@@ -50,6 +50,19 @@ services:
     name: playtopay-redis
     ipAllowList: [] # Only allow internal connections
 
+  # 4. React Frontend
+  - type: static
+    name: playtopay-frontend
+    runtime: node
+    buildCommand: "cd playtopay-frontend && npm install && npm run build"
+    staticPublishPath: "playtopay-frontend/dist"
+    envVars:
+      - key: VITE_API_BASE_URL
+        fromService:
+          type: web
+          name: playtopay-backend
+          property: url # Note: This might be the internal URL. You may need to replace it with the public URL in the Render dashboard after the first deploy.
+
 # 4. PostgreSQL Database
 databases:
   - name: playtopay-db

@@ -15,16 +15,18 @@ const Dashboard = () => {
 
   const format = (value) => (value ? value / 100 : 0);
 
+  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+
   // 🔄 Fetch Balance
   const fetchBalance = async () => {
-    const res = await fetch(`http://127.0.0.1:8000/api/v1/balance/${merchantId}`);
+    const res = await fetch(`${API_BASE_URL}/api/v1/balance/${merchantId}`);
     const data = await res.json();
     setBalance(data);
   };
 
   // 🔄 Fetch Payouts
   const fetchPayouts = async () => {
-    const res = await fetch(`http://127.0.0.1:8000/api/v1/payouts/${merchantId}`);
+    const res = await fetch(`${API_BASE_URL}/api/v1/payouts/${merchantId}`);
     const data = await res.json();
     setPayouts(data);
   };
@@ -44,7 +46,7 @@ const Dashboard = () => {
     try {
       setLoading(true);
 
-      const res = await fetch("http://127.0.0.1:8000/api/v1/payouts", {
+      const res = await fetch(`${API_BASE_URL}/api/v1/payouts`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
